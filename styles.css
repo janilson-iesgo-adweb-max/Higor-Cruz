@@ -1,0 +1,99 @@
+:root {
+  --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  background: #f4f5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-container {
+  width: clamp(320px, 90vw, 680px);
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: #1c1c1c;
+}
+
+.math-board {
+  width: min(90vw, 660px);
+  border: 2px solid #d9d9d9;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  grid-template-rows: auto auto auto auto;
+  gap: 12px;
+  justify-items: center;
+  align-items: center;
+}
+
+.cell {
+  display: grid;
+  justify-content: center;
+  align-content: center;
+}
+
+.box {
+  width: clamp(72px, 14vw, 100px);
+  height: clamp(72px, 14vw, 100px);
+  border: 2px solid #000;
+  background: #fff;
+}
+
+.operator-h,
+.operator-v {
+  width: clamp(72px, 14vw, 100px);
+  height: clamp(72px, 14vw, 100px);
+  border: 2px dashed #888;
+  background: #f8f8f8;
+  display: grid;
+  place-items: center;
+  color: #333;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+}
+
+.result-h,
+.result-v {
+  font-weight: 700;
+  color: #333;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.empty {
+  width: clamp(72px, 14vw, 100px);
+  height: clamp(72px, 14vw, 100px);
+}
+
+@media (max-width: 540px) {
+  .math-board {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(8, auto);
+  }
+
+  .box,
+  .operator-h,
+  .operator-v,
+  .empty {
+    width: 60px;
+    height: 60px;
+  }
+
+  .result-h,
+  .result-v {
+    font-size: 0.95rem;
+  }
+}
